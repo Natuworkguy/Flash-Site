@@ -1968,3 +1968,17 @@ section {
 }
 .scroll-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .scroll-top:hover { border-color: var(--accent-dim); color: var(--accent-2); }
+
+/* New Year's Drop: release state is legible at every width. */
+.drop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.drop-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.drop-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.drop-product { color: var(--fg); font: 600 var(--fs-sm)/1.4 var(--font-mono); }
+.drop-status { font: 600 var(--fs-xs)/1.35 var(--font-sans); padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.drop-status.pending { color: var(--accent-2); border-color: var(--accent-dim); }
+.drop-status.released { color: #b7e4b8; border-color: rgba(183,228,184,.35); }
+.drop-card h3 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.025em; }
+.drop-card .drop-note { color: var(--accent-2); font-size: var(--fs-sm); }
+.drop-links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.drop-links > a:not(.btn) { font-size: var(--fs-xs); }
+@media (max-width: 700px) { .drop-grid { grid-template-columns: 1fr; } }

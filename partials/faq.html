@@ -12,7 +12,7 @@
         right tool, and never claim work it didn't do.
       </p>
       <p>
-        2.5 doubled the window to 131,072 tokens and added guidance well
+        Onyx 2.5 introduced a 131,072-token window and added guidance well
         outside code, so more of a real session fits and more of a real day
         is covered. Where a frontier cloud model still wins is long,
         open-ended reasoning over a large codebase. If that's your day, FLASH
@@ -30,7 +30,7 @@
       <p>
         <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>,
         and enough free memory to hold whichever model you pick. Onyx
-        {{onyx.small.tag}} is a 7 GB pull and is the everyday driver;
+        The downloadable 2.5 {{onyx.small.tag}} is a 7.6 GB pull;
         {{onyx.large.tag}} is {{onyx.cloud.localSize}}. Rule of thumb: if
         Ollama can serve it, FLASH can drive it.
       </p>
@@ -67,7 +67,7 @@
     <summary><span>&ldquo;Self-improving&rdquo; how, exactly? Does it retrain the model?</span><span class="faq-mark" aria-hidden="true"></span></summary>
     <div class="faq-body">
       <p>
-        No retraining, and nothing leaves your machine. The model's weights
+        No retraining is required for Flash’s memory and skills. The model's weights
         never change. What improves is what FLASH knows when it starts: it
         writes facts about you to memory and procedures for recurring tasks
         to skills, and reads both back before it works.
@@ -108,9 +108,9 @@
       <p>
         MIT licensed, and the whole thing is in the
         <a href="{{github}}" target="_blank" rel="noopener">repository</a>.
-        No account, no API key, no paid tier, no usage metering. There is no
-        server for us to bill you for, because the model is running on your
-        hardware. Your only running cost is electricity.
+        Flash itself is free, with no Flash subscription or token meter.
+        Local models need hardware and electricity, not a provider account.
+        An optional hosted provider may have its own charges or limits.
       </p>
     </div>
   </details>
@@ -120,16 +120,16 @@
     <div class="faq-body">
       <p>
         If it is a cloud CLI, the tools run locally in both, so that part
-        looks identical. The difference is where the thinking happens: theirs
-        sends your code to a server on every request, FLASH keeps the model on
-        your machine.
+        looks similar. The difference is that Flash can keep inference on your
+        machine when you select a local model. Hosted models receive the data
+        needed for inference.
       </p>
       <p>
         If it is a bring-your-own-key agent like Pi, Aider or OpenCode, it can
         point at a local model too. Those ship a harness and leave the model to
         you, so how the agent behaves is whatever your model happens to do.
-        FLASH ships <a href="#onyx">Onyx</a> tuned for this loop, and local is
-        not a backend you configure here, it is the only mode there is.
+        FLASH ships <a href="#onyx">Onyx</a> tuned for this loop and follows a
+        local-first workflow, with optional hosted providers.
         <a href="#compare">Both compared here.</a>
       </p>
     </div>

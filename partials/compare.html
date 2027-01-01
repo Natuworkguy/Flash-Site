@@ -1,9 +1,9 @@
 <p class="compare-kicker">THE DIFFERENCE THAT MATTERS</p>
-<h2 class="section-title">Other AI terminals send your code away.<br /><span class="glow-word">FLASH keeps it home.</span></h2>
+<h2 class="section-title">Choose where your AI works.<br /><span class="glow-word">Keep local work local.</span></h2>
 <p class="section-sub">
-  They run on your machine, so they look local. But the model doing the
-  thinking lives on someone else's server, and your code goes there first.
-  FLASH brings the model home too.
+  Cloud-only agents run model inference on someone else's server. Flash gives
+  you a local-first option, alongside optional configured hosted providers.
+  Here's the difference when you choose local inference.
 </p>
 
 <div class="vs-table">
@@ -20,8 +20,8 @@
   </div>
   <div class="vs-row">
     <span class="vs-row-label">Your source code</span>
-    <span class="vs-col vs-them">Sent off on every request</span>
-    <span class="vs-col vs-us">Never leaves the machine</span>
+    <span class="vs-col vs-them">Relevant context sent to provider</span>
+    <span class="vs-col vs-us">Local inference stays local</span>
   </div>
   <div class="vs-row">
     <span class="vs-row-label">Cost</span>
@@ -36,7 +36,7 @@
   <div class="vs-row">
     <span class="vs-row-label">Rate limits</span>
     <span class="vs-col vs-them">Yes</span>
-    <span class="vs-col vs-us">None. It's your GPU</span>
+    <span class="vs-col vs-us">Local hardware sets the limit</span>
   </div>
   <div class="vs-row">
     <span class="vs-row-label">Which model you get</span>
@@ -51,9 +51,9 @@
 </div>
 
 <p class="vs-foot">
-  The one exception is opt-in and labelled before you pull it: a
-  <a href="#onyx">cloudbase</a> tag runs the model on a hosted base, for
-  trying Onyx without a {{onyx.cloud.localSize}} download.
+  The Flash column describes local-model operation. Hosted providers and the
+  <a href="#onyx">cloudbase</a> tag use hosted inference; separate provider
+  terms, rates and account requirements may apply.
 </p>
 
 <!-- The sophisticated objection. Anyone who knows the space will name a
@@ -81,10 +81,10 @@
     </li>
     <li>
       <strong>Local is the default, not a backend you wire up.</strong>
-      Multi-provider agents are built around provider keys and subscription
-      logins, with a local endpoint as one option among twenty. FLASH has no
-      other mode. There is no key to bring, no account to make, and no path
-      where your code quietly goes somewhere else because a fallback kicked in.
+      Flash is designed around a local-first workflow, with optional supported
+      hosted models. Local inference needs no provider account. Review your
+      selected provider, account and fallback settings before sending sensitive
+      prompts or code.
     </li>
     <li>
       <strong>The shell is a real terminal, not a pipe.</strong>
@@ -96,8 +96,7 @@
   </ol>
 
   <p class="vs-aside-fair">
-    Where Pi wins: if you want one harness driving frontier cloud models, or
-    you're on Node and want to extend it in TypeScript, it's the better fit.
-    FLASH is for the case where the model itself has to stay on your hardware.
+    Pi is a good fit if you're on Node and want to extend its TypeScript harness.
+    Flash is for people who want local-first work and a choice of model providers.
   </p>
 </div>

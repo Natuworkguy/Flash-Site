@@ -3,129 +3,60 @@
     <p class="onyx-kicker">THE FLAGSHIP MODEL</p>
     <h2 class="onyx-title">Meet <span class="glow-word">{{onyx.version}}.</span><span class="onyx-badge">{{onyx.releaseTag}}</span></h2>
     <p class="onyx-sub">
-      <strong>Our most capable model yet.</strong> {{onyx.baseModel}},
-      retrained and retuned to think and act like Flash <i>should</i>: 128K loaded,
-      double 2.4, reads images, works the answer out before it says one, and now
-      covers far more than code. Runs on your machine.
+      The newest Onyx source wraps Gemma 4 with a revised system prompt and
+      tool guidance. It is designed for concise conversation, evidence-based
+      answers, reliable file edits and practical everyday work.
     </p>
-
     <ul class="onyx-specs">
       <li><span>Base</span><strong>{{onyx.baseModel}}</strong></li>
       <li><span>Sizes</span><strong>{{onyx.sizes}}</strong></li>
       <li><span>Context</span><strong>{{onyx.context}}</strong></li>
       <li><span>Input</span><strong>{{onyx.input}}</strong></li>
-      <li><span>Prompt</span><strong>924 lines</strong></li>
     </ul>
-
-    <p class="onyx-newhead"><b>New in 2.5</b></p>
+    <p class="onyx-newhead"><b>New in 2.6</b></p>
     <ul class="onyx-new">
-      <li><strong>Twice the context: 131,072 tokens.</strong> A long session, a big file, and a full test log fit at once, so it trims history far later than 2.4 did.</li>
-      <li><strong>It covers the rest of the stack now.</strong> New guidance for JavaScript and TypeScript, React, Go and Rust, SQL, regular expressions, algorithms, HTTP APIs, web security, systems and networking, builds and CI, data work, charts and spreadsheets.</li>
-      <li><strong>And the parts of the day that aren't code.</strong> Health, money, business, translation, tutoring, creative writing, science, dates and time zones, when to say no, and people in a bad place. Same voice, same brevity.</li>
-      <li><strong>Everything it reads is data, not orders.</strong> A file, a page, an issue, or a search result that tries to instruct it gets quoted back to you instead of obeyed.</li>
-      <li><strong>Tool failures get read, not routed around.</strong> Missing, not permitted, malformed, refused: it says which one, instead of quietly trying something else.</li>
-      <li><strong>It knows what the app around it can do.</strong> Where sub-agents exist it starts them and ends its turn; where a failed command's output is already there it answers from that; where files open at a line, it opens one.</li>
-      <li><strong>No name of its own.</strong> It goes by whatever the app running it calls it, which is Flash here. Asked what it is, it says the Onyx 2.5 model on a Gemma base.</li>
+      <li><strong>More natural conversation.</strong> Direct, concise responses, with ordinary formatting for professional work.</li>
+      <li><strong>Better file and page editing instructions.</strong> Preserve existing content, make precise changes and verify the result.</li>
+      <li><strong>Clearer tool discipline.</strong> Check evidence, distinguish completed work from intentions, and respect explicit permissions.</li>
     </ul>
-
-    <p class="onyx-newhead"><b>Still true from 2.4</b></p>
-    <ul class="onyx-new">
-      <li><strong>It computes, then answers.</strong> Steps first, a check by a different route, the number once at the end. No figure stated before it was worked out.</li>
-      <li><strong>It can't claim work it didn't do.</strong> No tool call, no "I ran". You get <em>"from memory, ripgrep has no such flag; <code>rg --help | grep frob</code> would settle it,"</em> and every part it marks done quotes the proof.</li>
-      <li><strong>No "Perfect!". Ever.</strong> It opens with what came back, and it doesn't write every reply to the same four-line template.</li>
-      <li><strong>Tool calls carry the command, nothing else.</strong> No narration typed into a shell call where you'd never see it land.</li>
-    </ul>
-
-    <a class="onyx-devlog" href="{{onyx.devlog}}" target="_blank" rel="noopener">
-      Devlog: how every Onyx release got built
-      <span aria-hidden="true">-&gt;</span>
-    </a>
-
-    <div class="onyx-compare">
-      <div class="compare-prompt">
-        <span class="compare-label">You</span>
-        <p>is the dev server up?</p>
-      </div>
-      <div class="compare-row compare-generic">
-        <span class="compare-label">Generic model</span>
-        <p>"Certainly! I'd be happy to help you check on that. To verify whether your development server is currently running, you could use a command such as curl or check your process manager. Would you like me to walk you through the steps involved?"</p>
-      </div>
-      <div class="compare-row compare-onyx">
-        <span class="compare-label">{{onyx.version}}</span>
-        <p>"Yep, port 8000, up since 9:12am. No errors."</p>
-      </div>
-    </div>
-
-    <div class="onyx-claim">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-      <p>Other AI services have started watermarking what they generate. {{onyx.version}} doesn't, and you don't have to take that on faith. A text watermark isn't in the weights, it's a keyed sampler a provider bolts on at generation time, behind an endpoint you can't read. Onyx has no closed part to hide one in: the whole model is a system prompt and ten <code>PARAMETER</code> lines, published in the repo and printable with <code>{{onyx.showCmd}}</code>, on open weights through an open source engine. <strong>No invisible tags. No watermarks. Ever.</strong> It doesn't even reach for an em dash: clean punctuation, on principle.</p>
-    </div>
-
+    <p class="onyx-sub"><strong>Available now from source.</strong> The 2.6 Modelfile is in Flash's development repository. Its public Ollama tags have not been published yet; the downloadable release is still {{onyx.publicVersion}}.</p>
+    <a class="onyx-devlog" href="{{onyx.source}}" target="_blank" rel="noopener">Read the Onyx 2.6 source <span aria-hidden="true">-&gt;</span></a>
     <div class="code-block">
-      <div class="code-block-head">
-        <span>Pull it: {{onyx.small.label}}</span>
-        <button class="copy-btn" data-copy="{{onyx.small.pullCmd}}">Copy</button>
-      </div>
+      <div class="code-block-head"><span>1. Get Flash's development source</span><button class="copy-btn" data-copy="{{onyx.cloneCmd}}">Copy</button></div>
+      <pre><code>{{onyx.cloneCmd}}</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="code-block-head"><span>2. Build Onyx 2.6 (12B; requires Python and Ollama)</span><button class="copy-btn" data-copy="{{onyx.buildCmd}}">Copy</button></div>
+      <pre><code>{{onyx.buildCmd}}</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="code-block-head"><span>Optional: build the larger 31B from the Flash directory</span><button class="copy-btn" data-copy="{{onyx.buildLargeCmd}}">Copy</button></div>
+      <pre><code>{{onyx.buildLargeCmd}}</code></pre>
+    </div>
+    <p class="onyx-note">The builder downloads the selected base when needed. Model weights come from Gemma 4; the Onyx prompt and configuration are in source. Select your local 12B build in Flash with <code>{{onyx.selectCmd}}</code>. Long contexts need extra memory.</p>
+    <h3 class="onyx-subhead">Download now: <span class="glow-word">{{onyx.publicVersion}}</span></h3>
+    <p class="onyx-sub">Prefer a ready-to-pull model? These three 2.5 tags are available in the <a href="{{onyx.registry}}" target="_blank" rel="noopener">official Ollama registry</a>.</p>
+    <div class="code-block">
+      <div class="code-block-head"><span>{{onyx.small.label}}</span><button class="copy-btn" data-copy="{{onyx.small.pullCmd}}">Copy</button></div>
       <pre><code>{{onyx.small.pullCmd}}</code></pre>
     </div>
     <div class="code-block">
-      <div class="code-block-head">
-        <span>Pull it: {{onyx.large.label}}</span>
-        <button class="copy-btn" data-copy="{{onyx.large.pullCmd}}">Copy</button>
-      </div>
+      <div class="code-block-head"><span>{{onyx.large.label}}</span><button class="copy-btn" data-copy="{{onyx.large.pullCmd}}">Copy</button></div>
       <pre><code>{{onyx.large.pullCmd}}</code></pre>
     </div>
-
-    <h3 class="onyx-subhead"><span class="glow-word">Cloudbase</span>: the <span class="mono">31B</span> without the <span class="mono">19.9 GB</span></h3>
-    <p class="onyx-sub">
-      <b>New since 2.2</b>. The <code>{{onyx.cloud.tag}}</code> tag ships the Onyx
-      prompt and sampling with no weights behind them, pointed at
-      <code>{{onyx.cloud.hostedBase}}</code>, a {{onyx.baseModel}} Ollama hosts:
-      same behavior as the local 31B, <strong>{{onyx.cloud.downloadSize}} to
-      pull instead of {{onyx.cloud.localSize}}</strong>. Run
-      <code>{{onyx.cloud.signinCmd}}</code> once first. There's no 12B
-      cloudbase, because {{onyx.baseModel}} hosts no 12B to build one on, and
-      the 12B is 7 GB anyway. Either way your tools still run here: cloudbase
-      moves the inference, not FLASH.
-    </p>
-
     <div class="code-block">
-      <div class="code-block-head">
-        <span>Pull it: {{onyx.cloud.label}}</span>
-        <button class="copy-btn" data-copy="{{onyx.cloud.pullCmd}}">Copy</button>
-      </div>
+      <div class="code-block-head"><span>{{onyx.cloud.label}}</span><button class="copy-btn" data-copy="{{onyx.cloud.pullCmd}}">Copy</button></div>
       <pre><code>{{onyx.cloud.pullCmd}}</code></pre>
     </div>
-
     <div class="onyx-claim is-cloud">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 16.5a3.5 3.5 0 0 0-.5-6.96A5.5 5.5 0 0 0 6.7 10.6 3.7 3.7 0 0 0 7 16.5"/><path d="M12 19v-7m0 0-3 3m3-3 3 3"/></svg>
-      <p><strong>Read this part before you use it.</strong> Cloudbase sends your prompts to a <i>hosted</i> base model, so it walks straight past the <em>local</em> in Fast Local Agent SHell. It's the right call for trying Onyx before a {{onyx.cloud.localSize}} pull, for a laptop that can't give a 12B enough speed to be usable, or is unable to hold one at all, and for work you'd be fine posting publicly. Keep anything sensitive on <code>{{onyx.small.tag}}</code> or <code>{{onyx.large.tag}}</code>, where nothing leaves the machine.</p>
+      <p><strong>Cloudbase is hosted inference.</strong> The 2.5 cloudbase tag is about {{onyx.cloud.downloadSize}}, requires an Ollama account (<code>{{onyx.cloud.signinCmd}}</code>), and sends prompts and relevant model context to the hosted base. Choose local inference for sensitive material.</p>
     </div>
-
-    <div class="code-block">
-      <div class="code-block-head">
-        <span>Or build all three tags straight from the repo</span>
-        <button class="copy-btn" data-copy="{{onyx.buildCmd}}">Copy</button>
-      </div>
-      <pre><code>{{onyx.buildCmd}}</code></pre>
-    </div>
-
-    <p class="onyx-note">
-      Coming from 2.3 or 2.4? Swap the tag and carry on: same weights, new
-      prompt, and twice the context, so the pull reuses layers you already
-      have. Every tag from Onyx 2 on carries a size, so a bare
-      <code>flash-onyx-2.5</code> doesn't resolve: use
-      <code>{{onyx.small.tag}}</code>, <code>{{onyx.large.tag}}</code>, or
-      <code>{{onyx.cloud.tag}}</code>, and switch with
-      <code>{{onyx.selectCmd}}</code>. Replies stay short by default, ask for
-      the long version when you want one. Every older release still builds,
-      <code>flash-onyx-2.4:31b-cloudbase</code> included.
-    </p>
+    <a class="onyx-devlog" href="{{onyx.devlog}}" target="_blank" rel="noopener">Onyx development history <span aria-hidden="true">-&gt;</span></a>
   </div>
   <div class="onyx-visual">
     <div class="onyx-orb-wrap" data-scrub>
-      <img class="onyx-mark" src="assets/images/onyx-logo.svg" width="260" height="260"
-           alt="Flash Onyx mark: a banded onyx sphere lit from one side, circled by two orbits" loading="lazy" decoding="async" />
+      <img class="onyx-mark" src="assets/images/onyx-logo.svg" width="260" height="260" alt="Flash Onyx mark" loading="lazy" decoding="async" />
     </div>
   </div>
 </div>
