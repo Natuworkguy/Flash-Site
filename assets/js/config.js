@@ -4,16 +4,16 @@
 export const SITE = Object.freeze({
   github: "https://github.com/Natuworkguy/Flash",
   release: {
-    stable: "v0.5.12",
+    stable: "v0.6.0",
     preview: "0.6.0",
-    previewState: "main", // change to "released" only once it is in stable
+    previewState: "released",
   },
   install: {
     unix: "curl -fsSL https://flashproject.dev/install.sh | bash",
     windows: "irm https://flashproject.dev/install.ps1 | iex",
     run: "flash --web",
     uninstall: "curl -fsSL https://flashproject.dev/install.sh | bash -s -- --uninstall",
-    manualClone: "git clone https://github.com/Natuworkguy/Flash",
+    manualClone: "git clone --branch v0.6.0 --depth 1 https://github.com/Natuworkguy/Flash.git",
     manualDeps: "cd Flash && pip install -r requirements.txt",
     manualRun: "python3 run.py",
   },
