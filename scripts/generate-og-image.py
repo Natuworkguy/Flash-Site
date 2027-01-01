@@ -16,6 +16,7 @@ Needs Pillow. The OFL fonts are downloaded on first run into scripts/.fonts/
 (gitignored): Inter and JetBrains Mono for the tagline and URL, Cormorant
 Garamond for the wordmark named by logo.svg's font-family.
 """
+import os
 import math
 import random
 import re
@@ -38,12 +39,12 @@ FONT_URLS = {
 }
 
 W, H = 1200, 630           # must match og:image:width/height in index.html
-BG = (8, 9, 11)            # --bg
+BG = (25, 24, 22)            # --bg
 FG = (244, 241, 234)       # --fg
-ACCENT = (255, 138, 61)    # --accent
+ACCENT = (255, 164, 136)    # --accent
 TAGLINE_FG = (214, 210, 201)
 
-TAGLINE = "Local AI CLI for Ollama. No cloud. No black box."
+TAGLINE = "Work with AI. On your terms."
 URL = "flashproject.dev"
 
 MARK_CY = 244              # vertical centre of the lockup
@@ -54,6 +55,9 @@ NOISE_SEED = 7
 # ---------- fonts ----------
 
 def font_path(name):
+    override = os.environ.get("FLASH_OG_" + name.removesuffix(".ttf").upper())
+    if override:
+        return override
     p = FONT_DIR / name
     if not p.exists():
         FONT_DIR.mkdir(parents=True, exist_ok=True)
@@ -64,20 +68,29 @@ def font_path(name):
 
 def inter(size, weight):
     f = ImageFont.truetype(font_path("Inter.ttf"), size)
-    f.set_variation_by_axes([min(32, max(14, size)), weight])  # opsz, wght
+    try:
+        f.set_variation_by_axes([min(32, max(14, size)), weight])  # opsz, wght
+    except OSError:
+        pass  # Explicitly supplied static font
     return f
 
 
 def mono(size, weight):
     f = ImageFont.truetype(font_path("JetBrainsMono.ttf"), size)
-    f.set_variation_by_axes([weight])
+    try:
+        f.set_variation_by_axes([weight])
+    except OSError:
+        pass
     return f
 
 
 def cormorant(size, weight):
     """The wordmark face named by logo.svg's <text font-family>."""
     f = ImageFont.truetype(font_path("CormorantGaramond.ttf"), size)
-    f.set_variation_by_axes([weight])
+    try:
+        f.set_variation_by_axes([weight])
+    except OSError:
+        pass
     return f
 
 
@@ -232,20 +245,7 @@ def main():
     tx = ox + spec["text_x"] * k
 
     img = Image.new("RGB", (W, H), BG)
-    # warm core behind the lockup, cool kickers echoing the bolt's blue/green tail
-    img = glow(img, (W // 2 - 40, MARK_CY - 10), 560, (255, 122, 0), 0.44, falloff=2.7, squash=0.88)
-    img = glow(img, (960, 470), 400, (63, 184, 232), 0.15)
-    img = glow(img, (270, 500), 360, (51, 192, 106), 0.10)
-    img.paste((255, 255, 255), (0, 0, W, H), grid_mask().point(lambda v: int(v * 0.055)))
-
-    # halo cast by the mark itself
-    halo_a = Image.new("L", (W, H), 0)
-    halo_a.paste(logo.getchannel("A"), (lx, ly))
-    halo_a = halo_a.filter(ImageFilter.GaussianBlur(34)).point(lambda v: int(v * 0.5))
-    halo = Image.new("RGB", (W, H), (0, 0, 0))
-    halo.paste((255, 145, 40), (0, 0, W, H), halo_a)
-    img = ImageChops.screen(img, halo)
-
+    # Solid warm charcoal, matching the evergreen page.
     img.paste(logo, (lx, ly), logo)
 
     d = ImageDraw.Draw(img)
@@ -255,7 +255,7 @@ def main():
 
     # Stays truecolor on purpose: quantizing to a palette merges the bolt's
     # blue and green rows into one teal.
-    add_noise(img).save(OUT, optimize=True)
+    img.save(OUT, optimize=True)
     print(f"wrote {OUT.relative_to(ROOT)} ({W}x{H}, {OUT.stat().st_size // 1024} KB)")
 
 
