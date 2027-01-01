@@ -11,25 +11,27 @@ document.querySelectorAll("[data-link]").forEach(node => {
 });
 const stableLink=SITE.github+"/releases/tag/"+encodeURIComponent(SITE.release.stable);
 const released=SITE.release.previewState==="released";
+const onMain=SITE.release.previewState==="main";
 document.querySelectorAll("[data-stable-doc]").forEach(node=>node.href=SITE.github+"/blob/"+encodeURIComponent(SITE.release.stable)+"/"+node.dataset.stableDoc);
 document.querySelectorAll("[data-stable-version]").forEach(node=>node.textContent=SITE.release.stable);
 document.querySelectorAll("[data-release-link]").forEach(node=>node.href=stableLink);
 document.querySelectorAll("[data-preview-badge]").forEach(node=>{
-  node.textContent=released?"Available in stable":"Development preview";
+  node.textContent=released?"Available in stable":onMain?`In Flash ${SITE.release.preview}`:"Development preview";
   if(node.classList.contains("pill")){
     node.classList.toggle("preview",!released);
     node.classList.toggle("available",released);
   }
 });
 document.querySelectorAll("[data-preview-caption]").forEach(node=>{
-  node.textContent=released?"Workspace features are now available in stable.":`Development ${SITE.release.preview} preview, not the current stable release.`;
+  node.textContent=released?"Workspace features are now available in stable.":onMain?`Flash ${SITE.release.preview} is on main; published release pending.`:`Development ${SITE.release.preview} preview, not the current stable release.`;
 });
 document.querySelectorAll("[data-preview-install-note]").forEach(node=>{
-  node.textContent=released?`${SITE.release.stable} includes the workspace features described above. The development branch continues to receive new changes.`:`The ${SITE.release.preview} development branch contains newer features shown here. It is not the current stable release and may be unfinished.`;
+  node.textContent=released?`${SITE.release.stable} includes the workspace features described above. The development branch continues to receive new changes.`:onMain?`Flash ${SITE.release.preview} is on main. Published downloads follow ${SITE.release.stable} until release checks finish.`:`The ${SITE.release.preview} development branch contains newer features shown here. It is not the current stable release and may be unfinished.`;
 });
 document.querySelectorAll("[data-preview-link]").forEach(node=>{
-  node.href=released?stableLink:SITE.github+"/tree/dev";
+  node.href=released?stableLink:SITE.github+(onMain?"/tree/main":"/tree/dev");
   if(released)node.textContent="View the published release ↗";
+  else if(onMain)node.textContent="Explore 0.6.0 source ↗";
 });
 
 // Accessible navigation remains visible if JavaScript fails.

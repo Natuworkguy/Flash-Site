@@ -6,7 +6,7 @@ export const SITE = Object.freeze({
   release: {
     stable: "v0.5.12",
     preview: "0.6.0",
-    previewState: "preview", // change to "released" only once it is in stable
+    previewState: "main", // change to "released" only once it is in stable
   },
   install: {
     unix: "curl -fsSL https://flashproject.dev/install.sh | bash",
@@ -24,8 +24,8 @@ export const SITE = Object.freeze({
     pull31: "ollama pull Natuworkguy/flash-onyx-2.6:31b",
     pullCloud: "ollama pull Natuworkguy/flash-onyx-2.6:31b-cloudbase",
     sourceName: "Cloud or custom",
-    source: "https://github.com/Natuworkguy/Flash/blob/dev/models/flash-onyx-2.6.Modelfile",
-    clone: "git clone --branch dev --depth 1 https://github.com/Natuworkguy/Flash.git",
+    source: "https://github.com/Natuworkguy/Flash/blob/main/models/flash-onyx-2.6.Modelfile",
+    clone: "git clone --branch main --depth 1 https://github.com/Natuworkguy/Flash.git",
     build: "cd Flash && python3 models/build.py models/flash-onyx-2.6.Modelfile --size 12b",
   },
 });
