@@ -145,6 +145,7 @@ h3{font-size:25px;line-height:1.19;letter-spacing:-.038em}
 .onyx-model .card-top{margin-bottom:15px}
 .onyx-model h3{font-size:29px}
 .onyx-model .text-link{margin-top:19px}
+.onyx-source-divider{border-top:1px solid var(--stroke);padding-top:16px;margin:18px 0 10px;font-size:13px;font-weight:650;color:var(--ink)}
 .model-options{display:flex;gap:18px;padding:15px 0}
 .model-options>div{flex:1}
 .model-options strong{display:block;font-size:25px;font-weight:650}
