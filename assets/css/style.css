@@ -55,6 +55,9 @@ h1 em,.final-cta em{font-family:Newsreader,Georgia,serif;font-weight:400;font-st
 .button.secondary:hover{background:var(--surface-3);border-color:#816c61}
 .hero-figure{border-radius:15px;overflow:hidden;border:1px solid #5b5349;background:#24221e;box-shadow:0 22px 70px rgba(0,0,0,.28)}
 .window-bar,.terminal-top{min-height:40px;background:#2c2925;color:#c3bdb1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;padding:0 17px;font-weight:600;border-bottom:1px solid #423d35}
+.window-bar{display:grid;grid-template-columns:1fr auto 1fr}
+.window-bar>.window-dots{justify-self:start}
+.window-bar>span:last-child{grid-column:2;text-align:center}
 .window-dots{display:inline-flex;gap:6px;align-items:center;flex:none}
 .window-dots i{width:8px;height:8px;background:#77716a;border-radius:50%}
 .window-dots i:first-child{background:#e88d7b}
