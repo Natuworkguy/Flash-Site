@@ -6,7 +6,7 @@ The public product and installation site for [Flash](https://github.com/Natuwork
 - `assets/css/style.css`: responsive product design, including reduced motion and keyboard focus.
 - `assets/js/config.js`: current release, preview status, installation commands, and model links.
 - `assets/js/evergreen.js`: release and command bindings, mobile navigation, accessible platform tabs, and explicit clipboard controls.
-- `assets/images/*-demo.webp`: captures of the real development workspace (`9b6af7b`), using synthetic local fixture data. No user data or live provider connections are pictured.
+- `assets/images/*-demo.webp`: captures of the real workspace using synthetic local fixture data. `workspace-demo.webp` is captured from Flash 0.6.0 main (`5a253a9`); the other captures are from `9b6af7b`. No user data or live provider connections are pictured.
 - `assets/downloads/`, `install.sh`, `install.ps1`: existing installation packages and wrapper endpoints; retained unchanged.
 
 Serve locally with `python -m http.server 8000` and open `http://localhost:8000`. The content remains readable without JavaScript.
