@@ -158,9 +158,9 @@ h3{font-size:25px;line-height:1.19;letter-spacing:-.038em}
 .copy-button{flex:none;cursor:pointer;border:1px solid #5b5145;background:#26211b;padding:7px 10px;border-radius:6px;color:var(--ink);font-size:11px;font-weight:650;transition:background .2s}
 .copy-button:hover{background:#42342b}
 .copy-button[data-copied="true"]{color:var(--good);border-color:#668263}
-.research-strip,.preview-note{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:24px 28px;background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);margin-top:13px}
-.research-strip h3,.preview-note h3{margin:12px 0 7px;font-size:24px}
-.research-strip p,.preview-note p{font-size:14px;max-width:700px}
+.preview-note{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:24px 28px;background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);margin-top:13px}
+.preview-note h3{margin:12px 0 7px;font-size:24px}
+.preview-note p{font-size:14px;max-width:700px}
 .ecosystem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ecosystem-grid article{padding:31px;min-height:220px}
 .ecosystem-grid h3{font-size:41px;margin:16px 0 12px}
@@ -308,7 +308,7 @@ h3{font-size:25px;line-height:1.19;letter-spacing:-.038em}
   .code-row{gap:8px;padding:10px}
   .code-row code{font-size:11px}
   .copy-button{padding:6px 8px}
-  .research-strip,.preview-note{padding:20px;align-items:flex-start;flex-direction:column;gap:17px;border-radius:15px}
+  .preview-note{padding:20px;align-items:flex-start;flex-direction:column;gap:17px;border-radius:15px}
   .ecosystem-grid article{padding:20px;min-height:0;border-radius:15px}
   .ecosystem-grid h3{font-size:34px}
   .download-card{padding:15px}
