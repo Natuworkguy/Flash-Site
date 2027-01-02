@@ -1,0 +1,53 @@
+.guide-shell{padding-block:52px 92px}
+.guide-intro{padding-bottom:34px;border-bottom:1px solid var(--stroke)}
+.guide-back{display:inline-block;margin-bottom:20px;color:var(--muted);font-size:14px;font-weight:600}
+.guide-back:hover{color:var(--accent-soft)}
+.guide-intro h1{font-size:clamp(48px,7vw,92px);line-height:1.02}
+.guide-intro>p{margin-top:14px;font-size:clamp(16px,2vw,20px);max-width:590px}
+.guide-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.guide-shortcuts>a{display:flex;gap:14px;align-items:center;border:1px solid var(--stroke);border-radius:8px;padding:9px 13px;font-size:14px;font-weight:650}
+.guide-shortcuts>a:hover{border-color:var(--accent);color:var(--accent-soft)}
+.site-nav>a[aria-current=page]{color:var(--accent-soft)}
+.guide-layout{display:grid;grid-template-columns:minmax(215px,270px) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:start;padding-top:36px}
+.guide-sidebar{position:sticky;top:94px;max-height:calc(100dvh - 114px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:14px;border-right:1px solid var(--stroke)}
+.guide-toc-title{color:var(--ink);font-size:15px;font-weight:700;margin-bottom:12px}
+.guide-toc ul{list-style:none;padding:0}
+.guide-toc li{margin:0}
+.guide-toc li[hidden],.guide-search[hidden],.guide-empty[hidden]{display:none}
+.guide-toc a{display:block;padding:6px 9px;border-radius:6px;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.guide-toc a:hover,.guide-toc a:focus-visible{color:var(--ink);background:var(--surface-2)}
+.guide-level-2>a{font-weight:700;color:var(--ink);font-size:14px;margin-top:8px}
+.guide-level-3>a{padding-left:18px}
+.guide-level-4>a{padding-left:30px;font-size:12px}
+.guide-search{display:block;color:var(--sub);font-size:12px;font-weight:600;margin-bottom:12px}
+.guide-search input{display:block;max-width:100%;width:100%;margin-top:5px;background:var(--surface);border:1px solid var(--stroke);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:9px 10px}
+.guide-search input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.guide-empty{padding:10px 9px;font-size:13px}
+.guide-content{max-width:770px;min-width:0;line-height:1.7;font-size:16px;overflow-wrap:anywhere}
+.guide-content:focus{outline:none}
+.guide-content>p,.guide-content ul,.guide-content ol,.guide-content pre,.guide-content blockquote,.guide-content table{margin-block:0 17px}
+.guide-content p,.guide-content li,.guide-content td{color:var(--muted)}
+.guide-content strong{font-weight:650;color:var(--ink)}
+.guide-content h2{font-size:clamp(32px,4vw,49px);margin:42px 0 20px;padding-top:20px;border-top:1px solid var(--stroke)}
+.guide-content h3{font-size:27px;margin:32px 0 13px;line-height:1.2}
+.guide-content h4{font-size:19px;line-height:1.35;margin:26px 0 12px;color:var(--ink)}
+.guide-content li{margin-block:6px}
+.guide-content ul,.guide-content ol{padding-left:24px}
+.guide-content li p{margin-block:6px 10px}
+.guide-content a{color:var(--accent-soft);text-decoration:underline;text-underline-offset:.19em}
+.guide-content a:hover{color:var(--ink)}
+.guide-content code{font: .88em/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.guide-content :not(pre)>code{background:var(--surface-3);border-radius:4px;padding:2px 4px}
+.guide-content pre{overflow:auto;padding:17px;background:var(--surface);border:1px solid var(--stroke);border-radius:9px;white-space:pre;overflow-wrap:normal}
+.guide-content blockquote{border-left:3px solid var(--accent);padding:8px 16px;background:var(--surface)}
+.guide-content table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;text-align:left}
+.guide-content th,.guide-content td{padding:9px 12px;border:1px solid var(--stroke)}
+.guide-content th{background:var(--surface);color:var(--ink)}
+.guide-content .guide-source{font-size:13px;color:var(--sub);margin-bottom:14px}
+@media(max-width:760px){
+  .guide-shell{padding-block:28px 55px}
+  .guide-layout{display:block;padding-top:25px}
+  .guide-sidebar{position:static;max-height:310px;overflow:auto;border:1px solid var(--stroke);border-radius:12px;padding:18px;margin-bottom:30px}
+  .guide-content h2{margin-top:30px}
+  .guide-content h3{font-size:23px}
+}

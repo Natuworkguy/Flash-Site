@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flash","alternateName":["Flash CLI","Fast Local Agent Shell"],"url":"https://flashproject.dev/","image":"https://flashproject.dev/assets/images/og-image.png","description":"Local-first open-source AI workspace for terminal and browser.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareHelp":"https://github.com/Natuworkguy/Flash/tree/main","downloadUrl":"https://flashproject.dev/install.sh","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flash","alternateName":["Flash CLI","Fast Local Agent Shell"],"url":"https://flashproject.dev/","image":"https://flashproject.dev/assets/images/og-image.png","description":"Local-first open-source AI workspace for terminal and browser.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareHelp":"https://flashproject.dev/guide/","downloadUrl":"https://flashproject.dev/install.sh","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 </head>
 <body>
@@ -39,7 +39,7 @@
       <a href="#models">Models</a>
       <a href="#everywhere">Devices</a>
       <a href="#onyx">Onyx</a>
-      <a href="#docs">Docs</a>
+      <a href="guide/">Guide</a>
       <a href="https://dev.to/natuworkguy">Blog</a>
       <a class="nav-install" href="#install">Get Flash <span aria-hidden="true">↗</span></a>
     </nav>
@@ -73,7 +73,7 @@
       <article class="feature"><span class="feature-symbol" aria-hidden="true">▤</span><h3>Make something</h3><p>Work with attached files, pictures, PDFs and editable 3D assets. Open a model in the viewer to inspect the geometry, or download the actual file.</p><span class="feature-meta">FILES · VISUALS · 3D</span></article>
     </div>
     <div class="work-console" id="web">
-      <div class="work-console-text"><span class="eyebrow">SAME AGENT, TWO INTERFACES</span><h3>At home in your terminal. Just as useful in your browser.</h3><p>Use the CLI for a tight coding loop, or open the browser workspace for conversations, projects and files.</p><a class="text-link" href="https://github.com/Natuworkguy/Flash/blob/v0.6.0/README.md#web-ui" data-stable-doc="README.md#web-ui">Read the stable web guide <span aria-hidden="true">↗</span></a></div>
+      <div class="work-console-text"><span class="eyebrow">SAME AGENT, TWO INTERFACES</span><h3>At home in your terminal. Just as useful in your browser.</h3><p>Use the CLI for a tight coding loop, or open the browser workspace for conversations, projects and files.</p><a class="text-link" href="guide/#web-ui">Read the workspace guide <span aria-hidden="true">↗</span></a></div>
       <div class="terminal"><div class="terminal-top"><span class="window-dots"><i></i><i></i><i></i></span><span>Terminal</span></div><pre><code><span class="prompt-char">$</span> flash
 <span class="code-comment"># work in your terminal</span>
 
@@ -89,7 +89,7 @@
       <div class="section-heading"><div><span class="eyebrow">02 / CHOOSE YOUR MODELS</span><h2 id="models-title">Intelligence isn't<br>a subscription to Flash.</h2></div><p>Run a model with Ollama on your own machine or an available server. The development workspace adds optional hosted providers and richer routing through extensions.</p></div>
       <div class="model-grid">
         <article class="model-card"><div class="card-top"><span class="mini-label">LOCAL</span></div><h3>On your hardware.</h3><p>Use a compatible local tool-calling model without a Flash account or a model-provider key. Bring your own hardware and downloaded weights.</p><a class="text-link" href="https://ollama.com">Explore Ollama ↗</a></article>
-        <article class="model-card"><div class="card-top"><span class="mini-label">REMOTE</span></div><h3>On your server.</h3><p>Point Flash at your own reachable Ollama host, whether that's a desktop with a larger GPU or a machine you manage.</p><a class="text-link" href="https://github.com/Natuworkguy/Flash/blob/v0.6.0/README.md#switching-servers" data-stable-doc="README.md#switching-servers">Set up a host ↗</a></article>
+        <article class="model-card"><div class="card-top"><span class="mini-label">REMOTE</span></div><h3>On your server.</h3><p>Point Flash at your own reachable Ollama host, whether that's a desktop with a larger GPU or a machine you manage.</p><a class="text-link" href="guide/#switching-servers">Set up a host ↗</a></article>
         <article class="model-card"><div class="card-top"><span class="mini-label">HOSTED</span></div><h3>With your account.</h3><p>Compatible extensions can connect selected ChatGPT, Claude and GitHub Copilot accounts. Provider eligibility, billing, features and extension access vary.</p><a class="text-link" href="https://github.com/Natuworkguy/Flash/blob/main/docs/EXTENSIONS.md#providers">Learn about providers ↗</a></article>
       </div>
       <article class="showcase model-showcase">
@@ -102,7 +102,7 @@
     <div class="section-heading"><div><span class="eyebrow">03 / YOUR AGENTS</span><h2 id="agents-title">A little less<br>work to keep track of.</h2></div><p>Send independent sub-agents to take on parts of a task. The evolving workspace extends that idea with persistent Sparks and a shared view of background work.</p></div>
     <article class="showcase task-showcase">
       <figure class="image-panel task-panel"><img src="assets/images/tasks-demo.webp" width="1280" height="820" loading="lazy" alt="Development Task Inbox with example local and remote agent work, completed work, and a scheduled Spark"><figcaption>Actual development UI · illustrative task names and states</figcaption></figure>
-      <div class="showcase-content"><h3>A place for everything in progress.</h3><p>See active work, scheduled jobs, and completed results in the Task Inbox. Give a Spark a goal and schedule, or divide a project between a team of agents.</p><ul class="check-list"><li>Persistent Sparks, goals, schedules and team chats</li><li>Local and remote agent progress and results</li><li>Stop running work or pause future schedules</li><li>Review approvals in context</li></ul><a class="text-link" href="https://github.com/Natuworkguy/Flash/blob/main/docs/GUIDE.md#sparks">Read the Sparks guide ↗</a></div>
+      <div class="showcase-content"><h3>A place for everything in progress.</h3><p>See active work, scheduled jobs, and completed results in the Task Inbox. Give a Spark a goal and schedule, or divide a project between a team of agents.</p><ul class="check-list"><li>Persistent Sparks, goals, schedules and team chats</li><li>Local and remote agent progress and results</li><li>Stop running work or pause future schedules</li><li>Review approvals in context</li></ul><a class="text-link" href="guide/#sparks">Read the Sparks guide ↗</a></div>
     </article>
   </section>
   <section class="section devices-section" id="everywhere" aria-labelledby="device-title">
@@ -209,23 +209,23 @@
   <section class="section shell" id="docs" aria-labelledby="docs-title">
     <div class="section-heading"><div><span class="eyebrow">09 / LEARN &amp; EXPLORE</span><h2 id="docs-title">Make it yours.</h2></div><p>Flash is made to be explored, extended and improved in the open. Start with the guide, see the source, or build an extension.</p></div>
     <div class="docs-grid" id="learn">
-      <a href="https://github.com/Natuworkguy/Flash/blob/v0.6.0/README.md#usage" data-stable-doc="README.md#usage"><span>01</span><strong>Stable guide</strong><small>Install, chat and use the CLI and browser.</small><b aria-hidden="true">↗</b></a>
-      <a href="https://github.com/Natuworkguy/Flash/blob/main/docs/GUIDE.md"><span>02</span><strong>Main source guide</strong><small>Explore newer models, Sparks and controls.</small><b aria-hidden="true">↗</b></a>
+      <a href="guide/#installation"><span>01</span><strong>Get started</strong><small>Install Flash and open your workspace.</small><b aria-hidden="true">↗</b></a>
+      <a href="guide/"><span>02</span><strong>Flash guide</strong><small>Explore models, chats, Sparks and everyday tools.</small><b aria-hidden="true">↗</b></a>
       <a href="https://github.com/Natuworkguy/Flash/blob/main/docs/EXTENSIONS.md"><span>03</span><strong>Extensions</strong><small>Connect providers or create an extension.</small><b aria-hidden="true">↗</b></a>
       <a href="https://github.com/Natuworkguy/Flash"><span>04</span><strong>Open source</strong><small>Read the code, license, issues and releases.</small><b aria-hidden="true">↗</b></a>
     </div>
     <div class="usage-strip" id="usage"><span class="eyebrow">A FEW COMMANDS TO GET STARTED</span><div><code>/model</code><span>Choose model</span></div><div><code>/plan</code><span>View task plan</span></div><div><code>/agents</code><span>Watch sub-agents</span></div><div><code>/undo</code><span>Undo last edits</span></div></div>
   </section>
-  <section class="section faq-section" id="faq" aria-labelledby="faq-title"><div class="shell faq-layout"><div><span class="eyebrow">QUESTIONS</span><h2 id="faq-title">Good to know.</h2><p>Find a more detailed answer in the <a href="https://github.com/Natuworkguy/Flash/blob/main/docs/GUIDE.md">guide</a>.</p></div><div class="faq-list" id="compare">
+  <section class="section faq-section" id="faq" aria-labelledby="faq-title"><div class="shell faq-layout"><div><span class="eyebrow">QUESTIONS</span><h2 id="faq-title">Good to know.</h2><p>Find a more detailed answer in the <a href="guide/">guide</a>.</p></div><div class="faq-list" id="compare">
     <details><summary>Is Flash free?</summary><p>Yes. Flash's code is MIT licensed. Local hardware and model downloads may have costs. Third-party plans, API calls and hosted services have their own pricing and terms; Flash does not include those subscriptions.</p></details>
     <details><summary>Can I use Flash without an account or provider API key?</summary><p>Yes, for a compatible model running on your own Ollama host. Hosted providers and separate extensions may need an account or key. Local inference does not make all external tool calls local; choose tools and connectors carefully.</p></details>
     <details><summary>Which features can I install today?</summary><p>The current stable release is <strong data-stable-version>v0.6.0</strong>. The download buttons install the main source by default. To install the exact published version, use the Manual tab. All Flash 0.6.0 features shown here are in the published release. Companion projects have separate setup and availability.</p></details>
     <details><summary>Will Flash automatically run commands on another computer?</summary><p>You must connect and authorize a destination and choose permitted access. The destination's own access mode and approvals still apply; remote access is not enabled merely by adding a host.</p></details>
-    <details><summary>How do I uninstall Flash?</summary><p>The installation script supports an uninstall option. Read the stable guide before removing data; the command can offer to remove or retain settings and files.</p><div class="code-row"><code data-bind="install.uninstall">curl -fsSL https://flashproject.dev/install.sh | bash -s -- --uninstall</code><button type="button" class="copy-button" data-copy="install.uninstall">Copy</button></div></details>
+    <details><summary>How do I uninstall Flash?</summary><p>The installation script supports an uninstall option. Read the <a href="guide/#installation">installation guide</a> before removing data; the command can offer to remove or retain settings and files.</p><div class="code-row"><code data-bind="install.uninstall">curl -fsSL https://flashproject.dev/install.sh | bash -s -- --uninstall</code><button type="button" class="copy-button" data-copy="install.uninstall">Copy</button></div></details>
   </div></div></section>
   <section class="final-cta shell" aria-labelledby="final-title"><img src="assets/images/logo-icon.svg" alt="" width="84" height="84" loading="lazy"><h2 id="final-title">Make Flash <em>yours.</em></h2><p>Free and open source. Built for the work you want to do.</p><a class="button primary" href="#install">Get Flash ↓</a></section>
 </main>
-<footer class="footer"><div class="shell footer-top"><div><a class="brand" href="#top"><img src="assets/images/logo.svg" alt="Flash" width="142" height="33"></a><p>A local-first AI workspace by XN Software.</p></div><div class="footer-links"><a href="https://github.com/Natuworkguy/Flash">GitHub</a><a href="https://github.com/Natuworkguy/Flash/issues">Issues</a><a href="https://github.com/Natuworkguy/Flash/releases/tag/v0.6.0" data-release-link>Releases <span data-stable-version>v0.6.0</span></a><a href="#install">Install</a><a href="#docs">Documentation</a><a href="https://dev.to/natuworkguy">Blog</a></div></div><div class="shell footer-bottom"><span>Free · MIT licensed Flash code · Choose your models</span><a href="https://github.com/Natuworkguy/Flash/blob/main/LICENSE">License ↗</a></div></footer>
+<footer class="footer"><div class="shell footer-top"><div><a class="brand" href="#top"><img src="assets/images/logo.svg" alt="Flash" width="142" height="33"></a><p>A local-first AI workspace by XN Software.</p></div><div class="footer-links"><a href="https://github.com/Natuworkguy/Flash">GitHub</a><a href="https://github.com/Natuworkguy/Flash/issues">Issues</a><a href="https://github.com/Natuworkguy/Flash/releases/tag/v0.6.0" data-release-link>Releases <span data-stable-version>v0.6.0</span></a><a href="#install">Install</a><a href="guide/">Guide</a><a href="https://dev.to/natuworkguy">Blog</a></div></div><div class="shell footer-bottom"><span>Free · MIT licensed Flash code · Choose your models</span><a href="https://github.com/Natuworkguy/Flash/blob/main/LICENSE">License ↗</a></div></footer>
 <div id="copy-status" class="visually-hidden" role="status" aria-live="polite"></div>
 <script type="module" src="assets/js/evergreen.js"></script>
 </body>
